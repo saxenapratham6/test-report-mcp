@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="8" failures="1" errors="0" time="0.002690">
+	<testsuite tests="8" failures="1" skipped="1" time="0.003000" name="example.com/cart" timestamp="2026-12-17T10:21:36Z">
+		<testcase classname="example.com/cart" name="TestParseQtyGarbage" time="0.000000">
+			<failure message="Failed" type="">=== RUN   TestParseQtyGarbage&#xA;    cart_test.go:28: unexpected error: strconv.Atoi: parsing &#34;x&#34;: invalid syntax&#xA;--- FAIL: TestParseQtyGarbage (0.00s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/cart" name="TestTax" time="0.000000">
+			<skipped message="=== RUN   TestTax&#xA;    cart_test.go:33: tax service not mocked yet&#xA;--- SKIP: TestTax (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="example.com/cart" name="TestLineTotal/1000_x1_off10" time="0.000000"></testcase>
+		<testcase classname="example.com/cart" name="TestLineTotal/999_x3_off15" time="0.000000"></testcase>
+		<testcase classname="example.com/cart" name="TestLineTotal/250_x4_off0" time="0.000000"></testcase>
+		<testcase classname="example.com/cart" name="TestLineTotal/1999_x2_off5" time="0.000000"></testcase>
+		<testcase classname="example.com/cart" name="TestLineTotal" time="0.000000"></testcase>
+		<testcase classname="example.com/cart" name="TestParseQty" time="0.000000"></testcase>
+	</testsuite>
+</testsuites>

@@ -1,0 +1,192 @@
+{
+  "python": [
+    {
+      "id": "py-round-down",
+      "kind": "value",
+      "file": "shopkit/money.py",
+      "old": "rounding=ROUND_HALF_UP))\n\n\ndef format",
+      "new": "rounding=ROUND_HALF_UP) - (1 if exact % 1 else 0))\n\n\ndef format",
+      "note": "percent_of rounds down instead of half up"
+    },
+    {
+      "id": "py-tier-boundary",
+      "kind": "value",
+      "file": "shopkit/pricing.py",
+      "old": "if qty >= minimum:",
+      "new": "if qty > minimum:",
+      "note": "off-by-one on volume tiers"
+    },
+    {
+      "id": "py-tax-exemption",
+      "kind": "value",
+      "file": "shopkit/tax.py",
+      "old": "return table.get(category, table[\"default\"])",
+      "new": "return table[\"default\"]",
+      "note": "category exemptions ignored"
+    },
+    {
+      "id": "py-ship-floor",
+      "kind": "value",
+      "file": "shopkit/shipping.py",
+      "old": "kilos = math.ceil(weight_g / 1000)",
+      "new": "kilos = weight_g // 1000",
+      "note": "weight rounded down"
+    },
+    {
+      "id": "py-format-pad",
+      "kind": "value",
+      "file": "shopkit/money.py",
+      "old": "{cents % 100:02d}",
+      "new": "{cents % 100}",
+      "note": "cents not zero-padded"
+    },
+    {
+      "id": "py-coupon-rate",
+      "kind": "value",
+      "file": "shopkit/pricing.py",
+      "old": "return subtotal - percent_of(subtotal, 10)",
+      "new": "return subtotal - percent_of(subtotal, 15)",
+      "note": "wrong coupon percentage"
+    },
+    {
+      "id": "py-tax-on-gross",
+      "kind": "value",
+      "file": "shopkit/order.py",
+      "old": "tax_for_line(self.region, sku, line_total(sku, qty))",
+      "new": "tax_for_line(self.region, sku, lookup(sku).price_cents * qty)",
+      "note": "tax charged before volume discount"
+    },
+    {
+      "id": "py-sku-case",
+      "kind": "crash",
+      "file": "shopkit/catalog.py",
+      "old": "key = sku.strip().upper()",
+      "new": "key = sku.strip()",
+      "note": "SKU lookup became case-sensitive"
+    },
+    {
+      "id": "py-thousands",
+      "kind": "crash",
+      "file": "shopkit/money.py",
+      "old": "value = Decimal(amount.strip().replace(\",\", \"\"))",
+      "new": "value = Decimal(amount.strip())",
+      "note": "thousands separator not stripped"
+    },
+    {
+      "id": "py-regex-case",
+      "kind": "crash",
+      "file": "shopkit/parse.py",
+      "old": "\\s*[xX]\\s*",
+      "new": "\\s*x\\s*",
+      "note": "uppercase X separator rejected"
+    }
+  ],
+  "java": [
+    {
+      "id": "java-round-down",
+      "kind": "value",
+      "file": "src/main/java/shopkit/Money.java",
+      "old": "return exact.setScale(0, RoundingMode.HALF_UP).longValueExact();",
+      "new": "return exact.setScale(0, RoundingMode.DOWN).longValueExact();",
+      "note": "percentOf rounds down instead of half up"
+    },
+    {
+      "id": "java-tier-boundary",
+      "kind": "value",
+      "file": "src/main/java/shopkit/Pricing.java",
+      "old": "if (qty >= t[0]) return t[1];",
+      "new": "if (qty > t[0]) return t[1];",
+      "note": "off-by-one on volume tiers"
+    },
+    {
+      "id": "java-tax-exemption",
+      "kind": "value",
+      "file": "src/main/java/shopkit/Tax.java",
+      "old": "return table.getOrDefault(category, table.get(\"default\"));",
+      "new": "return table.get(\"default\");",
+      "note": "category exemptions ignored"
+    },
+    {
+      "id": "java-ship-floor",
+      "kind": "value",
+      "file": "src/main/java/shopkit/Shipping.java",
+      "old": "long kilos = (weightG + 999) / 1000;",
+      "new": "long kilos = weightG / 1000;",
+      "note": "weight rounded down"
+    },
+    {
+      "id": "java-coupon-rate",
+      "kind": "value",
+      "file": "src/main/java/shopkit/Pricing.java",
+      "old": "case \"WELCOME10\": return subtotal - Money.percentOf(subtotal, 10);",
+      "new": "case \"WELCOME10\": return subtotal - Money.percentOf(subtotal, 15);",
+      "note": "wrong coupon percentage"
+    },
+    {
+      "id": "java-catalog-key",
+      "kind": "crash",
+      "file": "src/main/java/shopkit/Catalog.java",
+      "old": "\"MUG-02\", new Product",
+      "new": "\"MUG-2\", new Product",
+      "note": "catalog key typo makes one product unknown"
+    },
+    {
+      "id": "java-thousands",
+      "kind": "crash",
+      "file": "src/main/java/shopkit/Money.java",
+      "old": "new BigDecimal(amount.strip().replace(\",\", \"\"));",
+      "new": "new BigDecimal(amount.strip());",
+      "note": "thousands separator not stripped"
+    },
+    {
+      "id": "java-exact-scale",
+      "kind": "crash",
+      "file": "src/main/java/shopkit/Money.java",
+      "old": ".divide(BigDecimal.valueOf(100));",
+      "new": ".divide(BigDecimal.valueOf(3));",
+      "note": "non-terminating division throws"
+    }
+  ],
+  "pairs": {
+    "python": [
+      [
+        "py-round-down",
+        "py-sku-case"
+      ],
+      [
+        "py-tier-boundary",
+        "py-ship-floor"
+      ],
+      [
+        "py-tax-exemption",
+        "py-thousands"
+      ],
+      [
+        "py-format-pad",
+        "py-regex-case"
+      ],
+      [
+        "py-coupon-rate",
+        "py-tax-on-gross"
+      ]
+    ],
+    "java": [
+      [
+        "java-round-down",
+        "java-catalog-key"
+      ],
+      [
+        "java-tier-boundary",
+        "java-ship-floor"
+      ],
+      [
+        "java-tax-exemption",
+        "java-thousands"
+      ],
+      [
+        "java-coupon-rate",
+        "java-exact-scale"
+      ]
+    ]
+  }
+}

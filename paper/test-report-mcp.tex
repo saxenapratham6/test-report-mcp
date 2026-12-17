@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage{report}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{tables.tex}
+
+\title{test-report-mcp: Grouping and Locating Test Failures for Coding Agents}
+\shorttitle{test-report-mcp: grouping and locating test failures for coding agents}
+\author{Pratham Saxena}
+\meta{December 2026 \quad\textbullet\quad Code, data and benchmark: \url{https://github.com/saxenapratham6/test-report-mcp}}
+
+\begin{document}
+\maketitle
+
+\begin{keyresults}
+On \nRuns{} test runs with \nBugs{} injected bugs in a Python and a Java code base (\nFailing{} failing tests in all):
+\begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
+  \item The server's answer is \textbf{\ratioMin$\times$ to \ratioMax$\times$ smaller} than the JUnit XML it reads.
+  \item For bugs that crash, the buggy file is in the top 3 reported locations in \textbf{\crashFileAll} cases, and within 3 lines of the bug in \crashNearAll.
+  \item Failures fall into \textbf{\groupsPerBug{} groups per bug} on average, where grouping by raw message gives one group per test. No group mixes two bugs unless both bugs break the same assertion (\mixedOurs{} groups).
+  \item For bugs that return a wrong value, the buggy file is in the top 3 in \textbf{\valueFileAll} cases. A stack trace cannot point at such a bug, and the report says so.
+\end{itemize}
+\end{keyresults}
+
+\begin{abstract}
+Coding agents spend much of their time reading test output. Most test runners can write JUnit XML, but each one writes its own dialect, and the raw files are long, repetitive and full of retries, parent tests and machine details. test-report-mcp is a Model Context Protocol (MCP) server that reads JUnit XML from any runner and answers the questions an engineer asks first: what failed, grouped by cause, where it was raised, what is new since the last green run, and what is flaky. This report describes its design and measures it on a bug-injection benchmark with real pytest and Maven runs. It also reports where the approach stops working: a wrong-value bug leaves no trace of itself in a stack trace.
+\end{abstract}
+
+\section{Problem}
+
+When a test suite fails in CI, an agent (or a person) gets one of two things: a console log, or the JUnit XML report the runner wrote. The XML is the better source. It is structured, every major runner can write it, and CI systems keep it as an artifact. It is still a poor thing to put in front of a model directly:
+
+\begin{itemize}
+  \item \textbf{It is large and repetitive.} A run where one bug breaks 74 tests produced 346\,KB of XML in our benchmark, most of it the same stack trace 74 times.
+  \item \textbf{Runners disagree on the format.} Maven Surefire records retries as \code{flakyFailure} and \code{rerunFailure} elements. pytest-rerunfailures writes each attempt as its own \code{<testcase>}. Go's \code{gotestsum} marks a parent test failed when a subtest fails, and puts the real message in the body under \code{message="Failed"}. Jest records no retries at all.
+  \item \textbf{The useful line is buried.} The frame that raised sits among standard library, framework and dependency frames.
+\end{itemize}
+
+Existing MCP servers cover a single runner (pytest) or coverage data (LCOV). test-report-mcp covers the report format itself, so it works with whatever produced it.
+
+\section{Design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,node distance=6mm,
+  box/.style={draw=accent,fill=accentlight,rounded corners=1pt,minimum height=9mm,align=center,text width=24mm},
+  arr/.style={-{Stealth[length=2mm]},draw=accent,thick}]
+\node[box] (xml) {JUnit XML\\\scriptsize files, globs, CI};
+\node[box,right=of xml] (parse) {Parse\\\scriptsize dialects, retries};
+\node[box,right=of parse] (sig) {Signatures\\\scriptsize mask, assert site};
+\node[box,right=of sig] (loc) {Locations\\\scriptsize innermost, no libs};
+\node[box,below=9mm of $(parse.south)!0.5!(sig.south)$,text width=110mm] (tools) {MCP tools: \code{summarize\_reports}, \code{list\_failures}, \code{get\_test}, \code{compare\_runs}, \code{detect\_flaky}, \code{slowest\_tests}, GitHub Actions fetch};
+\draw[arr] (xml) -- (parse); \draw[arr] (parse) -- (sig); \draw[arr] (sig) -- (loc);
+\draw[arr] (loc.south) -- (loc.south |- tools.north);
+\end{tikzpicture}
+\caption{Pipeline. Every tool reads through the same parser and cache; all tools are read-only.}
+\label{fig:pipeline}
+\end{figure}
+
+\Cref{fig:pipeline} shows the pipeline. The server is about 1,500 lines of TypeScript on the official MCP SDK, with 47 tests, including end-to-end tests over stdio and tests against fixtures produced by real runs of pytest, Jest, Go and Maven.
+
+\paragraph{One model for every dialect}
+Each \code{<testcase>} becomes a record with a stable id (\code{classname::name}), a status, the message and body, and a list of earlier attempts. Retries are folded into that list whatever form the runner used, so a test that failed and then passed counts once, as flaky, instead of twice. A Go parent test whose own output is only the \code{=== RUN}/\code{--- FAIL} framing is left out of the failure groups and counted separately, because it adds nothing its failing subtest does not already say.
+
+\paragraph{Failure signatures}
+Two failures share a cause when they share a signature: the exception type plus the message with the parts that vary between tests masked. Masking covers numbers, hexadecimal ids, UUIDs, timestamps, temporary paths and quoted values, and three cases that matter in practice:
+\begin{itemize}
+  \item pytest explains a failed \code{assert} with ``\code{+ where}'' lines and, for strings, a diff. The signature keeps the assert line and the first two \code{where} lines, which name the functions involved, and masks every argument list.
+  \item JUnit 5 prefixes an assertion's own label (\code{"heavy-OR ==> expected: ..."}). The label usually names the test case, so it is dropped.
+  \item A failed assertion's message often says only \code{expected: <5> but was: <4>}, which every broken assertion in the suite shares. For assertion failures, the signature also includes the line of the assertion.
+\end{itemize}
+When the runner leaves the type attribute empty, the type is read from an \code{Xxx: } prefix on the message, or set to \code{AssertionError} for a bare pytest \code{assert}.
+
+\paragraph{Locations}
+Stack frames are extracted with patterns for Python, JVM languages, Node, Go, Rust, C\# and Ruby. JVM frames name a class, not a path, so library frames are dropped by package (\code{java.}, \code{org.junit.}, \code{org.opentest4j.} and so on). Python prints tracebacks outermost call first while the others print the innermost frame first, so Python frames are reversed: the first location is the line that raised. Within a group, locations are ranked by how many of the group's tests point at them.
+
+\paragraph{Across runs}
+\code{compare\_runs} matches tests by id between a base and a head run and reports new failures, fixed tests, tests still failing, added and removed tests, and tests at least twice as slow (and at least one second slower). \code{detect\_flaky} reads several runs in order and prints each test's pattern (\code{P} passed, \code{F} failed, \code{f} passed after a retry). A test that flips back and forth is flaky; a test that passes and then fails from some run on (\code{PPPFF}) is reported as a likely regression instead.
+
+\paragraph{Safety}
+The server reads only inside folders named at start-up, resolved through symlinks before the check. File size, count and folder depth are capped, and XML with an internal DOCTYPE subset is rejected. GitHub artifacts are size-checked before and after unzipping, only \code{.xml} entries are written, entry paths cannot leave the cache folder, and the token is sent only to the configured API host.
+
+\section{Evaluation}
+
+\subsection{Method}
+
+There is no public benchmark of test reports with known causes, so we built one. We wrote a small shop library (money, catalog, pricing, tax, shipping, orders and a parser) in Python with \pyTests{} pytest tests, and ported it to Java with \javaTests{} JUnit 5 tests generated from the same expected values. Both suites pass before anything is changed; the harness checks this on every run.
+
+We then wrote \nBugs{} single-line bugs by hand (\cref{tab:bugs} in the appendix) and sorted them into two kinds:
+\begin{itemize}
+  \item \textbf{Crash} bugs make the code throw: a case-sensitive lookup, a separator that is no longer stripped, a regex that rejects valid input, a non-terminating division.
+  \item \textbf{Wrong-value} bugs make the code return a wrong result that an assertion catches: an off-by-one at a discount tier, rounding down instead of half up, tax charged before a discount.
+\end{itemize}
+Each bug is run alone, and nine pairs are run together, for \nRuns{} runs. For each run the harness copies the clean code, applies the change, runs pytest or Maven Surefire, and calls \code{list\_failures} on the resulting XML through an in-memory MCP client, exactly as a model would.
+
+A failing test is attributed to a bug when it also fails with that bug alone. A group \emph{mixes} two bugs when it holds tests attributed to each. A bug counts as \emph{located} when one of its groups lists the changed file (and, for the stricter measures, the changed line or a line within 3 of it) among its top three locations. Size is the XML on disk against the characters of the tool's answer.
+
+We compare grouping against two baselines a model could apply itself: grouping by the raw message, and grouping by exception type alone.
+
+\subsection{Results}
+
+\begin{table}[t]
+\caption{Grouping. ``Raw msg'' groups by the exact message, ``Type'' by exception type only. Mixed groups hold tests broken by two different bugs.}
+\label{tab:grouping}
+\GroupingTable
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=9pt,width=0.92\linewidth,height=5.2cm,ymin=0,ymax=14,
+  ylabel={Groups per bug},ylabel style={font=\sffamily\small},
+  xtick={1,2,3,4},xticklabels/.expanded={\SetLabels},xticklabel style={align=center,font=\sffamily\small},
+  yticklabel style={font=\sffamily\small},enlarge x limits=0.18,
+  legend style={font=\sffamily\small,draw=none,at={(0.5,1.03)},anchor=south,legend columns=3},
+  axis line style={rule},major tick style={rule},ymajorgrids,grid style={rule!60},
+  nodes near coords,nodes near coords style={font=\sffamily\scriptsize},every node near coord/.append style={/pgf/number format/.cd,fixed,precision=1}]
+\addplot[fill=muted!35,draw=none] coordinates {\CoordsRaw};
+\addplot[fill=bad!55,draw=none] coordinates {\CoordsType};
+\addplot[fill=accent,draw=none] coordinates {\CoordsOurs};
+\legend{Raw message,Exception type,test-report-mcp}
+\end{axis}
+\end{tikzpicture}
+\caption{Groups per injected bug. One group per bug is not the target: a bug that breaks three functions should show up as three symptoms. The targets are few groups and no mixing.}
+\label{fig:groups}
+\end{figure}
+
+\paragraph{Grouping}
+\Cref{tab:grouping,fig:groups} show the trade-off. Grouping by raw message is almost useless (\rawPerFailing{} groups per failing test), because every message carries its own numbers. Grouping by type gives about one group per bug, but in a two-bug run it merges failures from both bugs whenever they raise the same type. test-report-mcp gives about \groupsPerBug{} groups per bug. That is not a failure of grouping: a rounding bug in \code{percent\_of} breaks tax, line totals, order totals and receipts, and those are separate symptoms an engineer would want listed separately, largest first. The \mixedOurs{} mixed groups are all one case: an end-to-end assertion on an order total that either bug breaks. Those failures have the same message at the same assertion, so no signature can tell them apart.
+
+\begin{table}[t]
+\caption{Localization and size. Counts are bug instances across runs (a bug in a two-bug run counts again). ``XML / output'' is the size of the reports against the size of the tool's answer.}
+\label{tab:loc}
+\LocalizationTable
+\end{table}
+
+\paragraph{Localization}
+For crash bugs the file is always found (\crashFileAll). The exact line is found in \crashLineAll{} and a line within 3 in \crashNearAll. The misses are informative: when a table entry has a typo (\code{"MUG-2"}) or a regex compiled at import time rejects input, the exception is raised in the function that uses the data, several lines from the change. The report names the right file and function; finding the line needs the code.
+
+For wrong-value bugs the buggy file is never in the top three (\valueFileAll). This is a property of the evidence, not of the tool: the stack trace of a failed assertion ends at the assertion, in the test. What the report can give, and does, is the assertion line and, for pytest, the function that produced the wrong value (\code{where 133 = tax\_for\_line(...)}). That is the right place to start reading, and spectrum-based fault localization, which ranks lines by how often failing and passing tests execute them \cite{jones2005tarantula,wong2016survey}, is the natural next step for this class.
+
+\paragraph{Size}
+The answer to \code{list\_failures} is \ratioMin$\times$ to \ratioMax$\times$ smaller than the XML (\cref{tab:loc}). Surefire reports compress most, because every failure repeats a deep JUnit stack. A model reading the XML directly would pay for that repetition on every call.
+
+\paragraph{An example}
+The answer for a run with a rounding bug and a case-sensitivity bug (63 failing tests), abridged:
+\begin{lstlisting}
+63 failing tests in 8 groups:
+1. [25] AssertionError: assert 133 == 134 + where 133 = tax_for_line('CA', 'MUG-02', 1850) ...
+   at tests/test_tax.py:21
+3. [8] AssertionError: assert 93 == 94 + where 93 = percent_of(1299, 7.25)
+   at tests/test_money.py:15
+8. [1] KeyError: "unknown sku 'tea-01'"
+   at shopkit/catalog.py:25, shopkit/pricing.py:18, tests/test_pricing.py:28
+\end{lstlisting}
+Group 3 names the function with the rounding bug; group 8 points at the line that raised, one line below the bug.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item \textbf{The benchmark is small and ours.} The code base and the bugs were written by the author for this benchmark, and the bugs were written knowing how the tool works. The numbers check that the design does what it claims; they do not predict accuracy on large code bases. Running the harness on bugs from real projects, for example from Defects4J or BugsInPy, is the obvious next step.
+  \item \textbf{No model in the loop.} We measure what the tool returns, not whether an agent fixes bugs faster with it. An end-to-end study (fix rate and tokens spent, with and without the server) would answer the question that matters most.
+  \item \textbf{Two languages.} The parser is tested on real output from four runners, but the benchmark covers pytest and Maven only. Go assertion failures carry only the test's own line, so they would look like the wrong-value results here.
+\end{itemize}
+
+\section{Related work}
+
+Grouping failures by stack similarity is an old idea in crash reporting, where duplicate reports are bucketed by call stack \cite{dang2012rebucket}; test-report-mcp applies a lighter version (type, masked message, assertion site) to test failures, where stacks are short and messages carry most of the signal. Flaky tests are a well-studied problem \cite{luo2014flaky}; the server's flip pattern is a simple, explainable detector that needs no reruns beyond the runs CI already did. Injecting known bugs to score a tool follows mutation testing \cite{jia2011mutation}. Benchmarks for coding agents such as SWE-bench \cite{jimenez2024swebench} grade whether the final patch makes tests pass; this work looks at one step inside that loop, reading the tests' output.
+
+\section{Availability}
+
+The server, the benchmark corpus, the injected bugs and the harness are MIT-licensed at the address on the first page. \code{npm run bench} reproduces every number in this report; the tables here are generated from its output.
+
+\begin{thebibliography}{9}\small
+\bibitem{dang2012rebucket} Y. Dang, R. Wu, H. Zhang, D. Zhang and P. Nobel. ReBucket: A method for clustering duplicate crash reports based on call stack similarity. \emph{ICSE}, 2012.
+\bibitem{jia2011mutation} Y. Jia and M. Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Transactions on Software Engineering}, 37(5), 2011.
+\bibitem{jimenez2024swebench} C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? \emph{ICLR}, 2024.
+\bibitem{jones2005tarantula} J. A. Jones and M. J. Harrold. Empirical evaluation of the Tarantula automatic fault-localization technique. \emph{ASE}, 2005.
+\bibitem{luo2014flaky} Q. Luo, F. Hariri, L. Eloussi and D. Marinov. An empirical analysis of flaky tests. \emph{FSE}, 2014.
+\bibitem{wong2016survey} W. E. Wong, R. Gao, Y. Li, R. Abreu and F. Wotawa. A survey on software fault localization. \emph{IEEE Transactions on Software Engineering}, 42(8), 2016.
+\end{thebibliography}
+
+\appendix
+\section{Injected bugs and per-run results}
+
+\begin{table}[h]
+\caption{The \nBugs{} injected bugs. Python above the line, Java below.}
+\label{tab:bugs}
+\small
+\BugTable
+\end{table}
+
+\begin{table}[h]
+\caption{Every run. Fail: failing tests. Grp: groups. Mix: groups mixing two bugs. Line, Near, File: whether each bug's exact line, a line within 3, or its file is among a group's top 3 locations. XML and Out: characters.}
+\label{tab:perrun}
+\PerRunTable
+\end{table}
+
+\end{document}

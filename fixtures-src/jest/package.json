@@ -1,0 +1,1 @@
+{ "name": "cart-jest", "private": true, "jest": { "setupFilesAfterEach": [], "setupFilesAfterEnv": ["./jest.setup.js"], "testEnvironment": "node" } }

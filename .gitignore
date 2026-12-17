@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+fixtures-src/**/node_modules/
+fixtures-src/**/target/
+fixtures-src/**/__pycache__/
+fixtures-src/**/.pytest_cache/
+bench/work/
+bench/corpus/**/target/
+bench/corpus/**/__pycache__/
+bench/corpus/**/.pytest_cache/

@@ -1,0 +1,55 @@
+{
+  "name": "test-report-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that turns JUnit XML test reports from any language into grouped failures, run diffs and flaky-test reports for AI agents.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test",
+    "bench": "tsx bench/run.ts",
+    "demo": "tsx scripts/call.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "junit",
+    "test-report",
+    "ci",
+    "flaky-tests",
+    "claude"
+  ],
+  "author": "Pratham Saxena",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "bin": {
+    "test-report-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saxenapratham6/test-report-mcp.git"
+  },
+  "mcpName": "io.github.saxenapratham6/test-report-mcp"
+}

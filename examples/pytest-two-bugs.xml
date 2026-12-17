@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="63" skipped="0" tests="178" time="0.220" timestamp="2026-12-17T10:36:39.568941+00:00" hostname="localhost"><testcase classname="tests.test_money" name="test_to_cents[0-0]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[1-100]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[12.34-1234]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[0.005-1]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[0.004-0]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[1,299.99-129999]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[ 7.5 -750]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[100.995-10100]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[-2.50--250]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[3.14159-314]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[999999.99-99999999]" time="0.000" /><testcase classname="tests.test_money" name="test_to_cents[0.01-1]" time="0.000" /><testcase classname="tests.test_money" name="test_percent_of[1000-10-100]" time="0.000" /><testcase classname="tests.test_money" name="test_percent_of[1299-7.25-94]" time="0.000"><failure message="assert 93 == 94&#10; +  where 93 = percent_of(1299, 7.25)">cents = 1299, pct = 7.25, want = 94
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 93 == 94
+E        +  where 93 = percent_of(1299, 7.25)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[2499-6.25-156]" time="0.000"><failure message="assert 155 == 156&#10; +  where 155 = percent_of(2499, 6.25)">cents = 2499, pct = 6.25, want = 156
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 155 == 156
+E        +  where 155 = percent_of(2499, 6.25)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[1-50-1]" time="0.000"><failure message="assert 0 == 1&#10; +  where 0 = percent_of(1, 50)">cents = 1, pct = 50, want = 1
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 0 == 1
+E        +  where 0 = percent_of(1, 50)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[3-50-2]" time="0.000"><failure message="assert 1 == 2&#10; +  where 1 = percent_of(3, 50)">cents = 3, pct = 50, want = 2
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 1 == 2
+E        +  where 1 = percent_of(3, 50)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[0-15-0]" time="0.000" /><testcase classname="tests.test_money" name="test_percent_of[8999-4.0-360]" time="0.000"><failure message="assert 359 == 360&#10; +  where 359 = percent_of(8999, 4.0)">cents = 8999, pct = 4.0, want = 360
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 359 == 360
+E        +  where 359 = percent_of(8999, 4.0)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[12345-0-0]" time="0.000" /><testcase classname="tests.test_money" name="test_percent_of[995-5-50]" time="0.000"><failure message="assert 49 == 50&#10; +  where 49 = percent_of(995, 5)">cents = 995, pct = 5, want = 50
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 49 == 50
+E        +  where 49 = percent_of(995, 5)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[1850-7.25-134]" time="0.000"><failure message="assert 133 == 134&#10; +  where 133 = percent_of(1850, 7.25)">cents = 1850, pct = 7.25, want = 134
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 133 == 134
+E        +  where 133 = percent_of(1850, 7.25)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_percent_of[2000-12.5-250]" time="0.000" /><testcase classname="tests.test_money" name="test_percent_of[7-10-1]" time="0.000"><failure message="assert 0 == 1&#10; +  where 0 = percent_of(7, 10)">cents = 7, pct = 10, want = 1
+
+    @pytest.mark.parametrize("cents,pct,want", [(1000, 10, 100), (1299, 7.25, 94), (2499, 6.25, 156), (1, 50, 1), (3, 50, 2), (0, 15, 0),
+                                                (8999, 4.0, 360), (12345, 0, 0), (995, 5, 50), (1850, 7.25, 134), (2000, 12.5, 250), (7, 10, 1)])
+    def test_percent_of(cents, pct, want):
+&gt;       assert percent_of(cents, pct) == want
+E       assert 0 == 1
+E        +  where 0 = percent_of(7, 10)
+
+tests/test_money.py:15: AssertionError</failure></testcase><testcase classname="tests.test_money" name="test_format_cents[0-$0.00]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[5-$0.05]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[1234-$12.34]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[100000-$1,000.00]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[-250--$2.50]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[99999999-$999,999.99]" time="0.001" /><testcase classname="tests.test_money" name="test_format_cents[10-$0.10]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents[101-$1.01]" time="0.000" /><testcase classname="tests.test_money" name="test_format_cents_symbol" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[single-tea-CA]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[mugs-bulk-NY]" time="0.000"><failure message="AssertionError: assert 10966 == 10967&#10; +  where 10966 = total()&#10; +    where total = Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False).total&#10; +      where Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False) = build('mugs-bulk-NY')">name = 'mugs-bulk-NY'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 10966 == 10967
+E        +  where 10966 = total()
+E        +    where total = Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False).total
+E        +      where Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False) = build('mugs-bulk-NY')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[books-tier10-TX]" time="0.000"><failure message="AssertionError: assert 23896 == 23897&#10; +  where 23896 = total()&#10; +    where total = Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False).total&#10; +      where Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False) = build('books-tier10-TX')">name = 'books-tier10-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 23896 == 23897
+E        +  where 23896 = total()
+E        +    where total = Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False).total
+E        +      where Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False) = build('books-tier10-TX')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[keyboard-express-OR]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[mixed-CA-coupon]" time="0.000"><failure message="AssertionError: assert 8125 == 8126&#10; +  where 8125 = total()&#10; +    where total = Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False).total&#10; +      where Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False) = build('mixed-CA-coupon')">name = 'mixed-CA-coupon'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 8125 == 8126
+E        +  where 8125 = total()
+E        +    where total = Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False).total
+E        +      where Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False) = build('mixed-CA-coupon')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[socks-NY]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[flat5-TX]" time="0.000"><failure message="AssertionError: assert 4032 == 4034&#10; +  where 4032 = total()&#10; +    where total = Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False).total&#10; +      where Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False) = build('flat5-TX')">name = 'flat5-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 4032 == 4034
+E        +  where 4032 = total()
+E        +    where total = Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False).total
+E        +      where Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False) = build('flat5-TX')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[heavy-OR]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[grocery-only-CA]" time="0.000" /><testcase classname="tests.test_order" name="test_order_total[everything-NY]" time="0.000"><failure message="AssertionError: assert 28601 == 28602&#10; +  where 28601 = total()&#10; +    where total = Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True).total&#10; +      where Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True) = build('everything-NY')">name = 'everything-NY'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 28601 == 28602
+E        +  where 28601 = total()
+E        +    where total = Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True).total
+E        +      where Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True) = build('everything-NY')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[under-free-shipping-TX]" time="0.000"><failure message="AssertionError: assert 4429 == 4430&#10; +  where 4429 = total()&#10; +    where total = Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False).total&#10; +      where Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False) = build('under-free-shipping-TX')">name = 'under-free-shipping-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_total(name):
+&gt;       assert build(name).total() == GOLDEN["order_total"][name]
+E       AssertionError: assert 4429 == 4430
+E        +  where 4429 = total()
+E        +    where total = Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False).total
+E        +      where Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False) = build('under-free-shipping-TX')
+
+tests/test_order.py:32: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_total[coupon-lowercase-CA]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[single-tea-CA]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[mugs-bulk-NY]" time="0.001"><failure message="AssertionError: assert 421 == 422&#10; +  where 421 = tax()&#10; +    where tax = Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False).tax&#10; +      where Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False) = build('mugs-bulk-NY')">name = 'mugs-bulk-NY'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 421 == 422
+E        +  where 421 = tax()
+E        +    where tax = Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False).tax
+E        +      where Order(region='NY', lines=[('MUG-02', 6)], coupon='', express=False) = build('mugs-bulk-NY')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[books-tier10-TX]" time="0.000"><failure message="AssertionError: assert 1405 == 1406&#10; +  where 1405 = tax()&#10; +    where tax = Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False).tax&#10; +      where Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False) = build('books-tier10-TX')">name = 'books-tier10-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 1405 == 1406
+E        +  where 1405 = tax()
+E        +    where tax = Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False).tax
+E        +      where Order(region='TX', lines=[('BK-03', 10)], coupon='', express=False) = build('books-tier10-TX')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[keyboard-express-OR]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[mixed-CA-coupon]" time="0.000"><failure message="AssertionError: assert 342 == 344&#10; +  where 342 = tax()&#10; +    where tax = Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False).tax&#10; +      where Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False) = build('mixed-CA-coupon')">name = 'mixed-CA-coupon'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 342 == 344
+E        +  where 342 = tax()
+E        +    where tax = Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False).tax
+E        +      where Order(region='CA', lines=[('TEA-01', 3), ('MUG-02', 1), ('SOCK-05', 2)], coupon='WELCOME10', express=False) = build('mixed-CA-coupon')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[socks-NY]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[flat5-TX]" time="0.001"><failure message="AssertionError: assert 235 == 237&#10; +  where 235 = tax()&#10; +    where tax = Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False).tax&#10; +      where Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False) = build('flat5-TX')">name = 'flat5-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 235 == 237
+E        +  where 235 = tax()
+E        +    where tax = Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False).tax
+E        +      where Order(region='TX', lines=[('BK-03', 1), ('TEA-01', 1)], coupon='FLAT5', express=False) = build('flat5-TX')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[heavy-OR]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[grocery-only-CA]" time="0.000" /><testcase classname="tests.test_order" name="test_order_tax[everything-NY]" time="0.000"><failure message="AssertionError: assert 857 == 860&#10; +  where 857 = tax()&#10; +    where tax = Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True).tax&#10; +      where Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True) = build('everything-NY')">name = 'everything-NY'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 857 == 860
+E        +  where 857 = tax()
+E        +    where tax = Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True).tax
+E        +      where Order(region='NY', lines=[('TEA-01', 1), ('MUG-02', 2), ('BK-03', 3), ('KB-04', 1), ('SOCK-05', 5)], coupon='WELCOME10', express=True) = build('everything-NY')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[under-free-shipping-TX]" time="0.000"><failure message="AssertionError: assert 230 == 231&#10; +  where 230 = tax()&#10; +    where tax = Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False).tax&#10; +      where Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False) = build('under-free-shipping-TX')">name = 'under-free-shipping-TX'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 230 == 231
+E        +  where 230 = tax()
+E        +    where tax = Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False).tax
+E        +      where Order(region='TX', lines=[('MUG-02', 2)], coupon='', express=False) = build('under-free-shipping-TX')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_order_tax[coupon-lowercase-CA]" time="0.000"><failure message="AssertionError: assert 1304 == 1305&#10; +  where 1304 = tax()&#10; +    where tax = Order(region='CA', lines=[('KB-04', 2)], coupon='welcome10', express=False).tax&#10; +      where Order(region='CA', lines=[('KB-04', 2)], coupon='welcome10', express=False) = build('coupon-lowercase-CA')">name = 'coupon-lowercase-CA'
+
+    @pytest.mark.parametrize("name", ORDERS)
+    def test_order_tax(name):
+&gt;       assert build(name).tax() == GOLDEN["order_tax"][name]
+E       AssertionError: assert 1304 == 1305
+E        +  where 1304 = tax()
+E        +    where tax = Order(region='CA', lines=[('KB-04', 2)], coupon='welcome10', express=False).tax
+E        +      where Order(region='CA', lines=[('KB-04', 2)], coupon='welcome10', express=False) = build('coupon-lowercase-CA')
+
+tests/test_order.py:37: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_receipt[single-tea-CA]" time="0.001" /><testcase classname="tests.test_order" name="test_receipt[mixed-CA-coupon]" time="0.001"><failure message="AssertionError: assert '3 x Green te...Total: $81.25' == '3 x Green te...Total: $81.26'&#10;  &#10;  Skipping 70 identical leading characters in diff, use -v to show&#10;    &#10;  - Tax: $3.44&#10;  ?          ^&#10;  + Tax: $3.42&#10;  ?          ^...&#10;  &#10;  ...Full output truncated, use '-vv' to show">name = 'mixed-CA-coupon'
+
+    @pytest.mark.parametrize("name", ["single-tea-CA", "mixed-CA-coupon", "everything-NY"])
+    def test_receipt(name):
+&gt;       assert build(name).receipt() == GOLDEN["receipt"][name]
+E       AssertionError: assert '3 x Green te...Total: $81.25' == '3 x Green te...Total: $81.26'
+E         
+E         Skipping 70 identical leading characters in diff, use -v to show
+E           
+E         - Tax: $3.44
+E         ?          ^
+E         + Tax: $3.42
+E         ?          ^...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_order.py:42: AssertionError</failure></testcase><testcase classname="tests.test_order" name="test_receipt[everything-NY]" time="0.001"><failure message="AssertionError: assert '1 x Green te...otal: $286.01' == '1 x Green te...otal: $286.02'&#10;  &#10;  Skipping 104 identical leading characters in diff, use -v to show&#10;  - cks: $68.87&#10;  ?           ^&#10;  + cks: $68.88&#10;  ?           ^&#10;  - Tax: $8.60...&#10;  &#10;  ...Full output truncated, use '-vv' to show">name = 'everything-NY'
+
+    @pytest.mark.parametrize("name", ["single-tea-CA", "mixed-CA-coupon", "everything-NY"])
+    def test_receipt(name):
+&gt;       assert build(name).receipt() == GOLDEN["receipt"][name]
+E       AssertionError: assert '1 x Green te...otal: $286.01' == '1 x Green te...otal: $286.02'
+E         
+E         Skipping 104 identical leading characters in diff, use -v to show
+E         - cks: $68.87
+E         ?           ^
+E         + cks: $68.88
+E         ?           ^
+E         - Tax: $8.60...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_order.py:42: AssertionError</failure></testcase><testcase classname="tests.test_parse" name="test_parse_line[2 x TEA-01-want0]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line[10x mug-02-want1]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line[  1 X BK-03 -want2]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line[3 x sock-05-want3]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line[12 x KB-04-want4]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line_rejects[x TEA-01]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line_rejects[2 TEA-01]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line_rejects[2 x TEA01]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line_rejects[]" time="0.000" /><testcase classname="tests.test_parse" name="test_parse_line_rejects[two x TEA-01]" time="0.000" /><testcase classname="tests.test_parse" name="test_price_list" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[1-0.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[4-0.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[5-5.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[9-5.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[10-10.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[11-10.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[50-10.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_tier_discount[0-0.0]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-5]" time="0.000"><failure message="AssertionError: assert 6171 == 6170&#10; +  where 6171 = line_total('TEA-01', 5)">sku = 'TEA-01', qty = 5
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 6171 == 6170
+E        +  where 6171 = line_total('TEA-01', 5)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-7]" time="0.001"><failure message="AssertionError: assert 8639 == 8638&#10; +  where 8639 = line_total('TEA-01', 7)">sku = 'TEA-01', qty = 7
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 8639 == 8638
+E        +  where 8639 = line_total('TEA-01', 7)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-10]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[TEA-01-25]" time="0.000"><failure message="AssertionError: assert 29228 == 29227&#10; +  where 29228 = line_total('TEA-01', 25)">sku = 'TEA-01', qty = 25
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 29228 == 29227
+E        +  where 29228 = line_total('TEA-01', 25)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-5]" time="0.000"><failure message="AssertionError: assert 8788 == 8787&#10; +  where 8788 = line_total('MUG-02', 5)">sku = 'MUG-02', qty = 5
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 8788 == 8787
+E        +  where 8788 = line_total('MUG-02', 5)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-7]" time="0.000"><failure message="AssertionError: assert 12303 == 12302&#10; +  where 12303 = line_total('MUG-02', 7)">sku = 'MUG-02', qty = 7
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 12303 == 12302
+E        +  where 12303 = line_total('MUG-02', 7)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-10]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[MUG-02-25]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[BK-03-1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[BK-03-3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[BK-03-5]" time="0.000"><failure message="AssertionError: assert 11871 == 11870&#10; +  where 11871 = line_total('BK-03', 5)">sku = 'BK-03', qty = 5
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 11871 == 11870
+E        +  where 11871 = line_total('BK-03', 5)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[BK-03-7]" time="0.000"><failure message="AssertionError: assert 16619 == 16618&#10; +  where 16619 = line_total('BK-03', 7)">sku = 'BK-03', qty = 7
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 16619 == 16618
+E        +  where 16619 = line_total('BK-03', 7)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[BK-03-10]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[BK-03-25]" time="0.000"><failure message="AssertionError: assert 56228 == 56227&#10; +  where 56228 = line_total('BK-03', 25)">sku = 'BK-03', qty = 25
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 56228 == 56227
+E        +  where 56228 = line_total('BK-03', 25)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[KB-04-1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[KB-04-3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[KB-04-5]" time="0.000"><failure message="AssertionError: assert 42746 == 42745&#10; +  where 42746 = line_total('KB-04', 5)">sku = 'KB-04', qty = 5
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 42746 == 42745
+E        +  where 42746 = line_total('KB-04', 5)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[KB-04-7]" time="0.000"><failure message="AssertionError: assert 59844 == 59843&#10; +  where 59844 = line_total('KB-04', 7)">sku = 'KB-04', qty = 7
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 59844 == 59843
+E        +  where 59844 = line_total('KB-04', 7)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[KB-04-10]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[KB-04-25]" time="0.000"><failure message="AssertionError: assert 202478 == 202477&#10; +  where 202478 = line_total('KB-04', 25)">sku = 'KB-04', qty = 25
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 202478 == 202477
+E        +  where 202478 = line_total('KB-04', 25)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-1]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-3]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-5]" time="0.000"><failure message="AssertionError: assert 6888 == 6887&#10; +  where 6888 = line_total('SOCK-05', 5)">sku = 'SOCK-05', qty = 5
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 6888 == 6887
+E        +  where 6888 = line_total('SOCK-05', 5)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-7]" time="0.000"><failure message="AssertionError: assert 9643 == 9642&#10; +  where 9643 = line_total('SOCK-05', 7)">sku = 'SOCK-05', qty = 7
+
+    @pytest.mark.parametrize("sku,qty", [tuple(k.split(":")[0:1]) + (int(k.split(":")[1]),) for k in GOLDEN["line_total"]])
+    def test_line_total(sku, qty):
+&gt;       assert line_total(sku, qty) == GOLDEN["line_total"][f"{sku}:{qty}"]
+E       AssertionError: assert 9643 == 9642
+E        +  where 9643 = line_total('SOCK-05', 7)
+
+tests/test_pricing.py:14: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-10]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total[SOCK-05-25]" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total_rejects_zero" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total_unknown_sku" time="0.000" /><testcase classname="tests.test_pricing" name="test_line_total_sku_is_case_insensitive" time="0.000"><failure message="KeyError: &quot;unknown sku 'tea-01'&quot;">def test_line_total_sku_is_case_insensitive():
+&gt;       assert line_total("tea-01", 2) == line_total("TEA-01", 2)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pricing.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shopkit/pricing.py:18: in line_total
+    product = lookup(sku)
+              ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sku = 'tea-01'
+
+    def lookup(sku: str) -&gt; Product:
+        key = sku.strip()
+        if key not in CATALOG:
+&gt;           raise KeyError(f"unknown sku {sku!r}")
+E           KeyError: "unknown sku 'tea-01'"
+
+shopkit/catalog.py:25: KeyError</failure></testcase><testcase classname="tests.test_pricing" name="test_apply_coupon[10000-WELCOME10-9000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_apply_coupon[2500-FLAT5-2000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_apply_coupon[2499-FLAT5-2499]" time="0.000" /><testcase classname="tests.test_pricing" name="test_apply_coupon[1000--1000]" time="0.000" /><testcase classname="tests.test_pricing" name="test_apply_coupon[1999- welcome10 -1799]" time="0.000"><failure message="AssertionError: assert 1800 == 1799&#10; +  where 1800 = apply_coupon(1999, ' welcome10 ')">subtotal = 1999, code = ' welcome10 ', want = 1799
+
+    @pytest.mark.parametrize("subtotal,code,want", [(10000, "WELCOME10", 9000), (2500, "FLAT5", 2000), (2499, "FLAT5", 2499), (1000, "", 1000),
+                                                    (1999, " welcome10 ", 1799), (5000, "flat5", 4500)])
+    def test_apply_coupon(subtotal, code, want):
+&gt;       assert apply_coupon(subtotal, code) == want
+E       AssertionError: assert 1800 == 1799
+E        +  where 1800 = apply_coupon(1999, ' welcome10 ')
+
+tests/test_pricing.py:34: AssertionError</failure></testcase><testcase classname="tests.test_pricing" name="test_apply_coupon[5000-flat5-4500]" time="0.000" /><testcase classname="tests.test_pricing" name="test_apply_coupon_invalid" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[250-1000-False-499]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[1000-1000-False-499]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[1001-1000-False-649]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[2500-4999-False-799]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[2500-5000-False-0]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[120-9000-False-0]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[120-9000-True-998]" time="0.001" /><testcase classname="tests.test_shipping" name="test_shipping[980-100-True-998]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[3000-100-True-1598]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[0-0-False-499]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[5001-100-False-1249]" time="0.000" /><testcase classname="tests.test_shipping" name="test_shipping[1999-4999-True-1298]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[CA-grocery-0.0]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[CA-books-7.25]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[NY-apparel-0.0]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[NY-home-4.0]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[TX-grocery-6.25]" time="0.000" /><testcase classname="tests.test_tax" name="test_rate_for[OR-electronics-0.0]" time="0.000" /><testcase classname="tests.test_tax" name="test_unknown_region" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[CA:TEA-01:1299]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[CA:TEA-01:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[CA:MUG-02:1850]" time="0.000"><failure message="AssertionError: assert 133 == 134&#10; +  where 133 = tax_for_line('CA', 'MUG-02', 1850)&#10; +    where 1850 = int('1850')">key = 'CA:MUG-02:1850'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 133 == 134
+E        +  where 133 = tax_for_line('CA', 'MUG-02', 1850)
+E        +    where 1850 = int('1850')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:MUG-02:12345]" time="0.000"><failure message="AssertionError: assert 894 == 895&#10; +  where 894 = tax_for_line('CA', 'MUG-02', 12345)&#10; +    where 12345 = int('12345')">key = 'CA:MUG-02:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 894 == 895
+E        +  where 894 = tax_for_line('CA', 'MUG-02', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:BK-03:2499]" time="0.000"><failure message="AssertionError: assert 180 == 181&#10; +  where 180 = tax_for_line('CA', 'BK-03', 2499)&#10; +    where 2499 = int('2499')">key = 'CA:BK-03:2499'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 180 == 181
+E        +  where 180 = tax_for_line('CA', 'BK-03', 2499)
+E        +    where 2499 = int('2499')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:BK-03:12345]" time="0.000"><failure message="AssertionError: assert 894 == 895&#10; +  where 894 = tax_for_line('CA', 'BK-03', 12345)&#10; +    where 12345 = int('12345')">key = 'CA:BK-03:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 894 == 895
+E        +  where 894 = tax_for_line('CA', 'BK-03', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:KB-04:8999]" time="0.000"><failure message="AssertionError: assert 651 == 652&#10; +  where 651 = tax_for_line('CA', 'KB-04', 8999)&#10; +    where 8999 = int('8999')">key = 'CA:KB-04:8999'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 651 == 652
+E        +  where 651 = tax_for_line('CA', 'KB-04', 8999)
+E        +    where 8999 = int('8999')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:KB-04:12345]" time="0.000"><failure message="AssertionError: assert 894 == 895&#10; +  where 894 = tax_for_line('CA', 'KB-04', 12345)&#10; +    where 12345 = int('12345')">key = 'CA:KB-04:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 894 == 895
+E        +  where 894 = tax_for_line('CA', 'KB-04', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:SOCK-05:1450]" time="0.000"><failure message="AssertionError: assert 104 == 105&#10; +  where 104 = tax_for_line('CA', 'SOCK-05', 1450)&#10; +    where 1450 = int('1450')">key = 'CA:SOCK-05:1450'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 104 == 105
+E        +  where 104 = tax_for_line('CA', 'SOCK-05', 1450)
+E        +    where 1450 = int('1450')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[CA:SOCK-05:12345]" time="0.000"><failure message="AssertionError: assert 894 == 895&#10; +  where 894 = tax_for_line('CA', 'SOCK-05', 12345)&#10; +    where 12345 = int('12345')">key = 'CA:SOCK-05:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 894 == 895
+E        +  where 894 = tax_for_line('CA', 'SOCK-05', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:TEA-01:1299]" time="0.000"><failure message="AssertionError: assert 51 == 52&#10; +  where 51 = tax_for_line('NY', 'TEA-01', 1299)&#10; +    where 1299 = int('1299')">key = 'NY:TEA-01:1299'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 51 == 52
+E        +  where 51 = tax_for_line('NY', 'TEA-01', 1299)
+E        +    where 1299 = int('1299')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:TEA-01:12345]" time="0.000"><failure message="AssertionError: assert 493 == 494&#10; +  where 493 = tax_for_line('NY', 'TEA-01', 12345)&#10; +    where 12345 = int('12345')">key = 'NY:TEA-01:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 493 == 494
+E        +  where 493 = tax_for_line('NY', 'TEA-01', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:MUG-02:1850]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[NY:MUG-02:12345]" time="0.000"><failure message="AssertionError: assert 493 == 494&#10; +  where 493 = tax_for_line('NY', 'MUG-02', 12345)&#10; +    where 12345 = int('12345')">key = 'NY:MUG-02:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 493 == 494
+E        +  where 493 = tax_for_line('NY', 'MUG-02', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:BK-03:2499]" time="0.000"><failure message="AssertionError: assert 99 == 100&#10; +  where 99 = tax_for_line('NY', 'BK-03', 2499)&#10; +    where 2499 = int('2499')">key = 'NY:BK-03:2499'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 99 == 100
+E        +  where 99 = tax_for_line('NY', 'BK-03', 2499)
+E        +    where 2499 = int('2499')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:BK-03:12345]" time="0.000"><failure message="AssertionError: assert 493 == 494&#10; +  where 493 = tax_for_line('NY', 'BK-03', 12345)&#10; +    where 12345 = int('12345')">key = 'NY:BK-03:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 493 == 494
+E        +  where 493 = tax_for_line('NY', 'BK-03', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:KB-04:8999]" time="0.000"><failure message="AssertionError: assert 359 == 360&#10; +  where 359 = tax_for_line('NY', 'KB-04', 8999)&#10; +    where 8999 = int('8999')">key = 'NY:KB-04:8999'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 359 == 360
+E        +  where 359 = tax_for_line('NY', 'KB-04', 8999)
+E        +    where 8999 = int('8999')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:KB-04:12345]" time="0.000"><failure message="AssertionError: assert 493 == 494&#10; +  where 493 = tax_for_line('NY', 'KB-04', 12345)&#10; +    where 12345 = int('12345')">key = 'NY:KB-04:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 493 == 494
+E        +  where 493 = tax_for_line('NY', 'KB-04', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[NY:SOCK-05:1450]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[NY:SOCK-05:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[TX:TEA-01:1299]" time="0.000"><failure message="AssertionError: assert 80 == 81&#10; +  where 80 = tax_for_line('TX', 'TEA-01', 1299)&#10; +    where 1299 = int('1299')">key = 'TX:TEA-01:1299'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 80 == 81
+E        +  where 80 = tax_for_line('TX', 'TEA-01', 1299)
+E        +    where 1299 = int('1299')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:TEA-01:12345]" time="0.000"><failure message="AssertionError: assert 771 == 772&#10; +  where 771 = tax_for_line('TX', 'TEA-01', 12345)&#10; +    where 12345 = int('12345')">key = 'TX:TEA-01:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 771 == 772
+E        +  where 771 = tax_for_line('TX', 'TEA-01', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:MUG-02:1850]" time="0.000"><failure message="AssertionError: assert 115 == 116&#10; +  where 115 = tax_for_line('TX', 'MUG-02', 1850)&#10; +    where 1850 = int('1850')">key = 'TX:MUG-02:1850'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 115 == 116
+E        +  where 115 = tax_for_line('TX', 'MUG-02', 1850)
+E        +    where 1850 = int('1850')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:MUG-02:12345]" time="0.000"><failure message="AssertionError: assert 771 == 772&#10; +  where 771 = tax_for_line('TX', 'MUG-02', 12345)&#10; +    where 12345 = int('12345')">key = 'TX:MUG-02:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 771 == 772
+E        +  where 771 = tax_for_line('TX', 'MUG-02', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:BK-03:2499]" time="0.000"><failure message="AssertionError: assert 155 == 156&#10; +  where 155 = tax_for_line('TX', 'BK-03', 2499)&#10; +    where 2499 = int('2499')">key = 'TX:BK-03:2499'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 155 == 156
+E        +  where 155 = tax_for_line('TX', 'BK-03', 2499)
+E        +    where 2499 = int('2499')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:BK-03:12345]" time="0.000"><failure message="AssertionError: assert 771 == 772&#10; +  where 771 = tax_for_line('TX', 'BK-03', 12345)&#10; +    where 12345 = int('12345')">key = 'TX:BK-03:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 771 == 772
+E        +  where 771 = tax_for_line('TX', 'BK-03', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:KB-04:8999]" time="0.000"><failure message="AssertionError: assert 561 == 562&#10; +  where 561 = tax_for_line('TX', 'KB-04', 8999)&#10; +    where 8999 = int('8999')">key = 'TX:KB-04:8999'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 561 == 562
+E        +  where 561 = tax_for_line('TX', 'KB-04', 8999)
+E        +    where 8999 = int('8999')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:KB-04:12345]" time="0.000"><failure message="AssertionError: assert 771 == 772&#10; +  where 771 = tax_for_line('TX', 'KB-04', 12345)&#10; +    where 12345 = int('12345')">key = 'TX:KB-04:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 771 == 772
+E        +  where 771 = tax_for_line('TX', 'KB-04', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:SOCK-05:1450]" time="0.000"><failure message="AssertionError: assert 90 == 91&#10; +  where 90 = tax_for_line('TX', 'SOCK-05', 1450)&#10; +    where 1450 = int('1450')">key = 'TX:SOCK-05:1450'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 90 == 91
+E        +  where 90 = tax_for_line('TX', 'SOCK-05', 1450)
+E        +    where 1450 = int('1450')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[TX:SOCK-05:12345]" time="0.000"><failure message="AssertionError: assert 771 == 772&#10; +  where 771 = tax_for_line('TX', 'SOCK-05', 12345)&#10; +    where 12345 = int('12345')">key = 'TX:SOCK-05:12345'
+
+    @pytest.mark.parametrize("key", list(GOLDEN["tax"]))
+    def test_tax_for_line(key):
+        region, sku, cents = key.split(":")
+&gt;       assert tax_for_line(region, sku, int(cents)) == GOLDEN["tax"][key]
+E       AssertionError: assert 771 == 772
+E        +  where 771 = tax_for_line('TX', 'SOCK-05', 12345)
+E        +    where 12345 = int('12345')
+
+tests/test_tax.py:21: AssertionError</failure></testcase><testcase classname="tests.test_tax" name="test_tax_for_line[OR:TEA-01:1299]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:TEA-01:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:MUG-02:1850]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:MUG-02:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:BK-03:2499]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:BK-03:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:KB-04:8999]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:KB-04:12345]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:SOCK-05:1450]" time="0.000" /><testcase classname="tests.test_tax" name="test_tax_for_line[OR:SOCK-05:12345]" time="0.000" /></testsuite></testsuites>

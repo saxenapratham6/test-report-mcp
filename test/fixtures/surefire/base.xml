@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="shop.CartTest" time="0.003" tests="1" errors="1" skipped="0" failures="0">
+  <testcase name="lineTotal(long, int, int, long)[1]" classname="shop.CartTest" time="0.063"/>
+  <testcase name="lineTotal(long, int, int, long)[2]" classname="shop.CartTest" time="0.002"/>
+  <testcase name="lineTotal(long, int, int, long)[3]" classname="shop.CartTest" time="0.001"/>
+  <testcase name="lineTotal(long, int, int, long)[4]" classname="shop.CartTest" time="0.001"/>
+  <testcase name="tax" classname="shop.CartTest" time="0.0">
+    <skipped message="tax service not mocked yet"/>
+  </testcase>
+  <testcase name="priceCacheWarmUp" classname="shop.CartTest" time="0.006">
+    <flakyError message="price cache warm-up timed out after 500ms" type="java.util.concurrent.TimeoutException">
+      <stackTrace><![CDATA[java.util.concurrent.TimeoutException: price cache warm-up timed out after 500ms
+	at shop.CartTest.priceCacheWarmUp(CartTest.java:27)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </flakyError>
+  </testcase>
+  <testcase name="parseQtyGarbage" classname="shop.CartTest" time="0.002">
+    <error message="For input string: &quot;x&quot;" type="java.lang.NumberFormatException"><![CDATA[java.lang.NumberFormatException: For input string: "x"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at shop.Cart.parseQty(Cart.java:13)
+	at shop.CartTest.parseQtyGarbage(CartTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></error>
+    <rerunError message="For input string: &quot;x&quot;" type="java.lang.NumberFormatException">
+      <stackTrace><![CDATA[java.lang.NumberFormatException: For input string: "x"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at shop.Cart.parseQty(Cart.java:13)
+	at shop.CartTest.parseQtyGarbage(CartTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </rerunError>
+    <rerunError message="For input string: &quot;x&quot;" type="java.lang.NumberFormatException">
+      <stackTrace><![CDATA[java.lang.NumberFormatException: For input string: "x"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at shop.Cart.parseQty(Cart.java:13)
+	at shop.CartTest.parseQtyGarbage(CartTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase name="parseQty" classname="shop.CartTest" time="0.0"/>
+</testsuite>

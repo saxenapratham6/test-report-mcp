@@ -1,0 +1,857 @@
+[
+  {
+    "lang": "python",
+    "case": "python-py-round-down",
+    "bugs": [
+      "py-round-down"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 62,
+    "groups": 7,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 62,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 56781,
+    "toolChars": 3200,
+    "parseMs": 14
+  },
+  {
+    "lang": "python",
+    "case": "python-py-tier-boundary",
+    "bugs": [
+      "py-tier-boundary"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 16,
+    "groups": 5,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 16,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 26388,
+    "toolChars": 1486,
+    "parseMs": 10.1
+  },
+  {
+    "lang": "python",
+    "case": "python-py-tax-exemption",
+    "bugs": [
+      "py-tax-exemption"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 19,
+    "groups": 5,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 19,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 31942,
+    "toolChars": 1661,
+    "parseMs": 5.4
+  },
+  {
+    "lang": "python",
+    "case": "python-py-ship-floor",
+    "bugs": [
+      "py-ship-floor"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 7,
+    "groups": 3,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 7,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 22760,
+    "toolChars": 803,
+    "parseMs": 5.4
+  },
+  {
+    "lang": "python",
+    "case": "python-py-format-pad",
+    "bugs": [
+      "py-format-pad"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 7,
+    "groups": 2,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 7,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 21910,
+    "toolChars": 574,
+    "parseMs": 2.2
+  },
+  {
+    "lang": "python",
+    "case": "python-py-coupon-rate",
+    "bugs": [
+      "py-coupon-rate"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 7,
+    "groups": 3,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 7,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 22379,
+    "toolChars": 807,
+    "parseMs": 2.2
+  },
+  {
+    "lang": "python",
+    "case": "python-py-tax-on-gross",
+    "bugs": [
+      "py-tax-on-gross"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 4,
+    "groups": 2,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 4,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 19803,
+    "toolChars": 538,
+    "parseMs": 2.6
+  },
+  {
+    "lang": "python",
+    "case": "python-py-sku-case",
+    "bugs": [
+      "py-sku-case"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 1,
+    "groups": 1,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      true
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 1,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 17327,
+    "toolChars": 195,
+    "parseMs": 2.2
+  },
+  {
+    "lang": "python",
+    "case": "python-py-thousands",
+    "bugs": [
+      "py-thousands"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 2,
+    "groups": 1,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      true
+    ],
+    "nearTop3": [
+      true
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 1,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 18506,
+    "toolChars": 227,
+    "parseMs": 2.6
+  },
+  {
+    "lang": "python",
+    "case": "python-py-regex-case",
+    "bugs": [
+      "py-regex-case"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 1,
+    "groups": 1,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 1,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 17452,
+    "toolChars": 187,
+    "parseMs": 1.3
+  },
+  {
+    "lang": "python",
+    "case": "python-py-round-down+py-sku-case",
+    "bugs": [
+      "py-round-down",
+      "py-sku-case"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 63,
+    "groups": 8,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      true
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 63,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 57541,
+    "toolChars": 3368,
+    "parseMs": 5.9
+  },
+  {
+    "lang": "python",
+    "case": "python-py-tier-boundary+py-ship-floor",
+    "bugs": [
+      "py-tier-boundary",
+      "py-ship-floor"
+    ],
+    "kinds": [
+      "value",
+      "value"
+    ],
+    "failing": 21,
+    "groups": 6,
+    "mixedGroups": 1,
+    "bugsIsolated": 0,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      false
+    ],
+    "fileTop3": [
+      false,
+      false
+    ],
+    "rawGroups": 21,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 1,
+    "rawXmlChars": 30482,
+    "toolChars": 1902,
+    "parseMs": 4.4
+  },
+  {
+    "lang": "python",
+    "case": "python-py-tax-exemption+py-thousands",
+    "bugs": [
+      "py-tax-exemption",
+      "py-thousands"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 21,
+    "groups": 6,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      true
+    ],
+    "nearTop3": [
+      false,
+      true
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 20,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 33881,
+    "toolChars": 1861,
+    "parseMs": 4.6
+  },
+  {
+    "lang": "python",
+    "case": "python-py-format-pad+py-regex-case",
+    "bugs": [
+      "py-format-pad",
+      "py-regex-case"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 8,
+    "groups": 3,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      false
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 8,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 22795,
+    "toolChars": 734,
+    "parseMs": 2.1
+  },
+  {
+    "lang": "python",
+    "case": "python-py-coupon-rate+py-tax-on-gross",
+    "bugs": [
+      "py-coupon-rate",
+      "py-tax-on-gross"
+    ],
+    "kinds": [
+      "value",
+      "value"
+    ],
+    "failing": 11,
+    "groups": 4,
+    "mixedGroups": 1,
+    "bugsIsolated": 0,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      false
+    ],
+    "fileTop3": [
+      false,
+      false
+    ],
+    "rawGroups": 11,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 1,
+    "rawXmlChars": 25616,
+    "toolChars": 1161,
+    "parseMs": 3.1
+  },
+  {
+    "lang": "java",
+    "case": "java-java-round-down",
+    "bugs": [
+      "java-round-down"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 41,
+    "groups": 6,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 32,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 201781,
+    "toolChars": 2973,
+    "parseMs": 92.9
+  },
+  {
+    "lang": "java",
+    "case": "java-java-tier-boundary",
+    "bugs": [
+      "java-tier-boundary"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 15,
+    "groups": 4,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 15,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 88434,
+    "toolChars": 1463,
+    "parseMs": 26.5
+  },
+  {
+    "lang": "java",
+    "case": "java-java-tax-exemption",
+    "bugs": [
+      "java-tax-exemption"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 16,
+    "groups": 4,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 16,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 100365,
+    "toolChars": 1621,
+    "parseMs": 43.1
+  },
+  {
+    "lang": "java",
+    "case": "java-java-ship-floor",
+    "bugs": [
+      "java-ship-floor"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 6,
+    "groups": 2,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 6,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 49957,
+    "toolChars": 697,
+    "parseMs": 11.6
+  },
+  {
+    "lang": "java",
+    "case": "java-java-coupon-rate",
+    "bugs": [
+      "java-coupon-rate"
+    ],
+    "kinds": [
+      "value"
+    ],
+    "failing": 5,
+    "groups": 2,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      false
+    ],
+    "rawGroups": 5,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 46959,
+    "toolChars": 631,
+    "parseMs": 14.9
+  },
+  {
+    "lang": "java",
+    "case": "java-java-catalog-key",
+    "bugs": [
+      "java-catalog-key"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 22,
+    "groups": 1,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      false
+    ],
+    "nearTop3": [
+      false
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 1,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 120452,
+    "toolChars": 769,
+    "parseMs": 21
+  },
+  {
+    "lang": "java",
+    "case": "java-java-thousands",
+    "bugs": [
+      "java-thousands"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 1,
+    "groups": 1,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      true
+    ],
+    "nearTop3": [
+      true
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 1,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 0,
+    "rawXmlChars": 26837,
+    "toolChars": 277,
+    "parseMs": 4.6
+  },
+  {
+    "lang": "java",
+    "case": "java-java-exact-scale",
+    "bugs": [
+      "java-exact-scale"
+    ],
+    "kinds": [
+      "crash"
+    ],
+    "failing": 74,
+    "groups": 6,
+    "mixedGroups": 0,
+    "bugsIsolated": 1,
+    "lineTop3": [
+      true
+    ],
+    "nearTop3": [
+      true
+    ],
+    "fileTop3": [
+      true
+    ],
+    "rawGroups": 23,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 344401,
+    "toolChars": 3039,
+    "parseMs": 122.6
+  },
+  {
+    "lang": "java",
+    "case": "java-java-round-down+java-catalog-key",
+    "bugs": [
+      "java-round-down",
+      "java-catalog-key"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 53,
+    "groups": 7,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      false
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 25,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 252479,
+    "toolChars": 3402,
+    "parseMs": 64.9
+  },
+  {
+    "lang": "java",
+    "case": "java-java-tier-boundary+java-ship-floor",
+    "bugs": [
+      "java-tier-boundary",
+      "java-ship-floor"
+    ],
+    "kinds": [
+      "value",
+      "value"
+    ],
+    "failing": 20,
+    "groups": 5,
+    "mixedGroups": 1,
+    "bugsIsolated": 0,
+    "lineTop3": [
+      false,
+      false
+    ],
+    "nearTop3": [
+      false,
+      false
+    ],
+    "fileTop3": [
+      false,
+      false
+    ],
+    "rawGroups": 20,
+    "rawMixed": 0,
+    "typeGroups": 1,
+    "typeMixed": 1,
+    "rawXmlChars": 110402,
+    "toolChars": 1918,
+    "parseMs": 31.8
+  },
+  {
+    "lang": "java",
+    "case": "java-java-tax-exemption+java-thousands",
+    "bugs": [
+      "java-tax-exemption",
+      "java-thousands"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 17,
+    "groups": 5,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      true
+    ],
+    "nearTop3": [
+      false,
+      true
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 17,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 104449,
+    "toolChars": 1871,
+    "parseMs": 29.7
+  },
+  {
+    "lang": "java",
+    "case": "java-java-coupon-rate+java-exact-scale",
+    "bugs": [
+      "java-coupon-rate",
+      "java-exact-scale"
+    ],
+    "kinds": [
+      "value",
+      "crash"
+    ],
+    "failing": 74,
+    "groups": 7,
+    "mixedGroups": 0,
+    "bugsIsolated": 2,
+    "lineTop3": [
+      false,
+      true
+    ],
+    "nearTop3": [
+      false,
+      true
+    ],
+    "fileTop3": [
+      false,
+      true
+    ],
+    "rawGroups": 25,
+    "rawMixed": 0,
+    "typeGroups": 2,
+    "typeMixed": 0,
+    "rawXmlChars": 346472,
+    "toolChars": 3301,
+    "parseMs": 81.1
+  }
+]

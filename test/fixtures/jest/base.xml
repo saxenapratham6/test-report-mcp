@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="8" failures="1" errors="0" time="0.325">
+  <testsuite name="lineTotal" errors="0" failures="1" skipped="1" timestamp="2026-12-17T10:21:34" time="0.25" tests="8">
+    <testcase classname="lineTotal" name="price 1000 x 1 at 10% off" time="0.001" file="cart.test.js">
+    </testcase>
+    <testcase classname="lineTotal" name="price 999 x 3 at 15% off" time="0" file="cart.test.js">
+    </testcase>
+    <testcase classname="lineTotal" name="price 250 x 4 at 0% off" time="0" file="cart.test.js">
+    </testcase>
+    <testcase classname="lineTotal" name="price 1999 x 2 at 5% off" time="0" file="cart.test.js">
+    </testcase>
+    <testcase classname="parseQty" name="parses digits" time="0" file="cart.test.js">
+    </testcase>
+    <testcase classname="parseQty" name="garbage input" time="0" file="cart.test.js">
+      <failure>TypeError: not a number: x
+    at parseQty (/build/repo/jest/cart.js:9:30)
+    at Object.parseQty (/build/repo/jest/cart.test.js:18:38)
+    at Promise.then.completed (/build/repo/jest/node_modules/jest-circus/build/utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/build/repo/jest/node_modules/jest-circus/build/utils.js:231:10)
+    at _callCircusTest (/build/repo/jest/node_modules/jest-circus/build/run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (/build/repo/jest/node_modules/jest-circus/build/run.js:252:3)
+    at _runTestsForDescribeBlock (/build/repo/jest/node_modules/jest-circus/build/run.js:148:7)
+    at _runTestsForDescribeBlock (/build/repo/jest/node_modules/jest-circus/build/run.js:121:9)
+    at run (/build/repo/jest/node_modules/jest-circus/build/run.js:71:3)
+    at runAndTransformResultsToJestFormat (/build/repo/jest/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)
+    at jestAdapter (/build/repo/jest/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)
+    at runTestInternal (/build/repo/jest/node_modules/jest-runner/build/runTest.js:367:16)
+    at runTest (/build/repo/jest/node_modules/jest-runner/build/runTest.js:444:34)</failure>
+    </testcase>
+    <testcase classname="parseQty" name="unicode digits" time="0" file="cart.test.js">
+      <skipped/>
+    </testcase>
+    <testcase classname="checkout" name="price cache warm-up" time="0.001" file="cart.test.js">
+    </testcase>
+  </testsuite>
+</testsuites>
